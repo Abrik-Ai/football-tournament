@@ -49,30 +49,15 @@ git config --global init.defaultBranch main
 git config --global pull.rebase false
 ```
 
-### 3. Log in to GitHub from the terminal
-
-The easiest way is the GitHub CLI:
-
-```bash
-# Ubuntu
-sudo apt install gh
-# macOS
-brew install gh
-
-gh auth login
-```
-
-Choose: **GitHub.com → HTTPS → Login with a web browser**, then follow the code it shows you.
-
-### 4. Get access to the repo
+### 3. Get access to the repo
 
 Ask the repo owner to add you: **Settings → Collaborators → Add people**. Accept the email invite.
 
-### 5. Clone the repo (download it)
+### 4. Clone the repo (download it)
 
 ```bash
-git clone https://github.com/Abrik-Ai/go2-ai-agent.git
-cd go2-ai-agent
+git clone https://github.com/Abrik-Ai/football-tournament.git
+cd football-tournament
 ```
 
 You only clone once. After that you just `pull` updates.
@@ -91,7 +76,7 @@ git pull origin main
 ### Step 2: Create your branch
 
 ```bash
-git checkout -b feature/voice-stt
+git checkout -b feature/score-system
 ```
 
 `-b` means "create a new branch and switch to it."
@@ -106,11 +91,10 @@ git diff          # what exactly changed?
 ### Step 4: Save your work (commit)
 
 ```bash
-git add go2_agent/voice/stt.py     # add specific files (preferred)
+git add football-tournament/score/score.java     # add specific files (preferred)
 # or
 git add .                          # add everything that changed (check git status first!)
-
-git commit -m "feat(voice): add Whisper speech-to-text"
+git commit -m "feat(score): add score steps"
 ```
 
 Commit often, in small steps. Each commit should do **one thing**.
@@ -120,7 +104,7 @@ Commit often, in small steps. Each commit should do **one thing**.
 The first time you push a new branch:
 
 ```bash
-git push -u origin feature/voice-stt
+git push -u origin feature/score-system
 ```
 
 After that, just:
@@ -131,27 +115,12 @@ git push
 
 ### Step 6: Open a Pull Request (PR)
 
-**Option A, terminal:**
-
-```bash
-gh pr create --base main --fill
-```
-
-**Option B, website:** go to the repo on GitHub. A yellow banner shows **"Compare & pull request"**. Click it, describe what you did, and click **Create pull request**.
+go to the repo on GitHub. A yellow banner shows **"Compare & pull request"**. Click it, describe what you did, and click **Create pull request**.
 
 ### Step 7: Review and merge
 
 - Someone else on the team reviews your PR. If they ask for changes, edit, commit, and `git push` again. The PR updates automatically.
 - Once it's approved, click **"Squash and merge"** on GitHub.
-- Click **"Delete branch"** on GitHub.
-
-### Step 8: Clean up locally and start the next task
-
-```bash
-git checkout main
-git pull origin main
-git branch -d feature/voice-stt
-```
 
 Then go back to **Step 2** for the next task.
 
@@ -163,10 +132,10 @@ Format: `type/short-description`, lowercase, words joined with `-`.
 
 | Prefix | Use it for | Example |
 |--------|-----------|---------|
-| `feature/` | New functionality | `feature/voice-stt` |
+| `feature/` | New functionality | `feature/score` |
 | `fix/` | Fixing a bug | `fix/turn-direction` |
 | `docs/` | Documentation only | `docs/setup-guide` |
-| `refactor/` | Restructuring code without changing behavior | `refactor/robot-layer` |
+| `refactor/` | Restructuring code without changing behavior | `refactor/score` |
 | `test/` | Adding or fixing tests | `test/safety-limits` |
 | `chore/` | Setup, configs, dependencies | `chore/add-requirements` |
 
@@ -196,7 +165,7 @@ If `main` changed while you were working on your branch:
 ```bash
 git checkout main
 git pull origin main
-git checkout feature/voice-stt
+git checkout feature/score-system
 git merge main
 ```
 
