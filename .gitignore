@@ -1,0 +1,23 @@
+# Build output
+bin/
+out/
+build/
+dist/
+*.class
+
+# JavaFX downloaded by "build setup" (different per operating system)
+lib/javafx/
+
+# Eclipse workspace / local settings
+.metadata/
+.settings/
+*.launch
+
+# VS Code / IntelliJ
+.vscode/
+.idea/
+*.iml
+
+# OS junk
+.DS_Store
+Thumbs.db
