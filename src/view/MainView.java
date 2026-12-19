@@ -13,12 +13,12 @@ import javafx.scene.layout.BorderPane;
  *
  * @author Abror Dodobaev
  */
-public class MainWindow {
+public class MainView {
 
     private final BorderPane root = new BorderPane();
     private final TabPane tabPane = new TabPane();
 
-    public MainWindow() {
+    public MainView() {
         tabPane.setTabClosingPolicy(TabPane.TabClosingPolicy.UNAVAILABLE);
         buildTabs();
         root.setCenter(tabPane);
