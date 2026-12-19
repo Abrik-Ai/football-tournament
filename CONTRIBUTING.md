@@ -26,7 +26,8 @@ These come from the CMPE313 project rules. Breaking them can cost grades.
 - **Work only on your own module.** Anyone may be asked to explain their code. If you can't explain your own module, your individual part is 0. Don't write a teammate's module for them.
 - **Shared files have one owner.** DataStore, the main window and the shared interface are changed only by their owner, and only after telling the team. If they change mid-project, everyone's code breaks.
 - **Only Java and JavaFX.** No other libraries, no database, no Maven/Gradle.
-- **It must run in Eclipse on the lab computers.** That's where it gets graded.
+- **Use any editor you like.** The instructors only check that the program runs, so we deliver a runnable JAR (`dist/FootballTournament.jar`).
+- **Use JDK 21.** The lab computers and the build use Java 21, so don't use newer language features.
 - **Keep this repo private until grades are published.** If another team copies our code, both teams get 0.
 
 ---
@@ -75,26 +76,39 @@ cd football-tournament
 
 You only clone once. After that you just `pull` updates.
 
-### 5. Open the project
+### 5. Install JDK 21
 
-**Eclipse (recommended, this is what grading uses):**
+```bash
+# Ubuntu / Debian
+sudo apt install openjdk-21-jdk
 
-1. **File → Import → General → Existing Projects into Workspace**
-2. Select the cloned folder → **Finish**
-3. Add the JavaFX SDK `lib/*.jar` files to the build path if they're not found.
-4. **Run Configurations → Arguments → VM arguments:**
-   ```
-   --module-path /path/to/javafx-sdk/lib --add-modules javafx.controls
-   ```
+# Windows / macOS: download JDK 21 from https://adoptium.net
+```
 
-**VS Code (fine for writing code):**
+Check with `javac -version`: it should print `javac 21...`.
 
-1. Install the **Extension Pack for Java**.
-2. Open the cloned folder. VS Code reads the Eclipse `.project` / `.classpath` files.
-3. Add the JavaFX `lib/*.jar` files under **Java Projects → Referenced Libraries**.
-4. Put the same VM arguments in `.vscode/launch.json` under `"vmArgs"`.
+### 6. Download JavaFX into the project (once)
 
-> ⚠️ Use the same Java and JavaFX versions as the lab computers. Never commit your personal JavaFX paths or the `.vscode/` folder.
+You do **not** install JavaFX yourself. This command downloads the right version for your system into `lib/javafx/`:
+
+```bash
+./build.sh setup        # Linux / macOS
+build setup             # Windows (Command Prompt, in the repo folder)
+```
+
+`lib/javafx/` is in `.gitignore`: everyone downloads their own copy, because it's different for each operating system.
+
+### 7. Open the project in any editor
+
+The project's `.classpath` already points to `lib/javafx/`, so there's nothing to configure.
+
+- **VS Code:** install the **Extension Pack for Java**, open the repo folder.
+- **Eclipse:** **File → Import → General → Existing Projects into Workspace** → select the repo folder. Choose **Don't Create** if asked about `module-info.java`.
+- **IntelliJ:** open the folder; if it doesn't find JavaFX, add `lib/javafx/*.jar` as a library.
+
+Run **`src/view/Launcher.java`** (not `MainApp`). You should see the window with the Welcome tab. No VM arguments needed.
+
+> ⚠️ Never commit `.vscode/`, `.idea/`, `bin/`, `build/`, `dist/` or `lib/javafx/`. They're in `.gitignore`.
 
 ---
 
@@ -271,8 +285,7 @@ VS Code shows conflicts with buttons ("Accept Current / Incoming / Both"), which
 
 - `git push origin main`: always use a branch + PR.
 - `git push --force` on a shared branch: it erases other people's work.
-- Commit build output or local files: `bin/`, `*.class`, `.metadata/`, `.vscode/`, `.DS_Store`, `Thumbs.db`. They're in `.gitignore`.
-- Commit your personal JavaFX path. Everyone's path is different.
+- Commit build output or local files: `bin/`, `build/`, `dist/`, `lib/javafx/`, `*.class`, `.vscode/`, `.idea/`. They're in `.gitignore`.
 - Merge your own PR without anyone looking at it.
 - Make the repo public before grades are published.
 
@@ -281,6 +294,7 @@ VS Code shows conflicts with buttons ("Accept Current / Incoming / Both"), which
 ## 📅 Before submitting
 
 1. All modules merged into `main`.
-2. Fresh `git clone` on a **lab computer** → import into Eclipse → run it. Fix anything that breaks.
-3. `README.md` complete: team table, requirement map R1–R11, UML diagram.
-4. Make the Moodle ZIP (`TeamXX_FootballTournament.zip`) from that **clean clone**, not from someone's workspace.
+2. Fresh `git clone` → `./build.sh jar` (or `build jar` on Windows). This creates `dist/` with `FootballTournament.jar`, `data/` and `run.bat`.
+3. Copy `dist/` to a **different computer** (ideally Windows, without JavaFX installed) and double-click `run.bat`. It must open with the sample data. Fix anything that breaks.
+4. `README.md` complete: team table, how to run, requirement map R1–R11, UML diagram.
+5. Make the Moodle ZIP (`TeamXX_FootballTournament.zip`) from that clean clone: the project folder with `src`, plus `dist/`, the UML diagram, sample data and README.

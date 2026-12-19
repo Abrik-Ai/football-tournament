@@ -17,14 +17,24 @@ JavaFX desktop app for managing a football tournament. CMPE313 term project, Fal
 TODO
 
 ## How to run
-Requirements: Java + JavaFX SDK (same versions as the lab computers). TODO: exact versions.
 
-1. Eclipse → File → Import → Existing Projects into Workspace
-2. Add VM arguments: `--module-path <path-to-javafx>/lib --add-modules javafx.controls`
-3. Run `Main.java`
+**Requires Java 21.** JavaFX is already inside the JAR.
+
+- **Windows:** double-click `dist/run.bat`
+- **Any system:** `cd dist` then `java -jar FootballTournament.jar`
+
+To build it yourself: `./build.sh jar` (Linux/macOS) or `build jar` (Windows).
 
 ## Project structure
-TODO: decided in issue #1
+
+```
+src/model/   model classes, DataStore (Singleton), Observer, CSV helper: no javafx imports
+src/view/    JavaFX GUI: Launcher (start here), MainApp, MainWindow, one tab per module
+data/        CSV files (sample data)
+docs/        UML class diagram
+```
+
+Module classes: TODO, decided at the design meeting.
 
 ## Requirement map
 
